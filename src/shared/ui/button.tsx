@@ -1,36 +1,44 @@
 import { ButtonHTMLAttributes, forwardRef } from "react"
-import { cn } from "../lib/utils"
+import { cn } from "@/lib/utils"
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline"
+  variant?: "primary" | "secondary" | "outline" | "ghost"
   size?: "sm" | "md" | "lg"
+  isLoading?: boolean
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", isLoading, disabled, children, ...props }, ref) => {
     const variants = {
       primary: "bg-[rgb(var(--primary))] text-[rgb(var(--primary-foreground))] hover:opacity-90",
       secondary: "bg-[rgb(var(--secondary))] text-white hover:opacity-90",
-      outline: "bg-transparent border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))]",
+      outline: "bg-transparent border-4 border-[rgb(var(--border))] text-[rgb(var(--foreground))] hover:bg-[rgb(var(--muted))]",
+      ghost: "bg-transparent text-[rgb(var(--foreground))] hover:bg-[rgb(var(--muted))]",
     }
     
     const sizes = {
-      sm: "px-4 py-2 text-xs",
-      md: "px-6 py-3 text-sm",
-      lg: "px-8 py-4 text-base",
+      sm: "px-4 py-2 text-[10px]",
+      md: "px-6 py-3 text-xs",
+      lg: "px-8 py-4 text-sm",
     }
     
     return (
       <button
         ref={ref}
         className={cn(
-          "pixel-btn font-bold transition-all",
+          "pixel-btn font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2",
           variants[variant],
           sizes[size],
           className
         )}
+        disabled={disabled || isLoading}
         {...props}
-      />
+      >
+        {isLoading && (
+          <span className="pixel-spinner w-4 h-4 border-2 border-current border-t-transparent rounded-full"></span>
+        )}
+        {children}
+      </button>
     )
   }
 )

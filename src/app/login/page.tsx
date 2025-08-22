@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/shared/ui/button"
-import { Card, CardContent } from "@/shared/ui/card"
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/shared/ui/card"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -37,52 +37,60 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))]">
+    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] scanlines crt-flicker py-12 px-4">
       <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <div className="text-4xl mb-2 animate-float">🎮</div>
+          <CardTitle className="text-center text-glow">WELCOME BACK</CardTitle>
+          <p className="text-[10px] text-[rgb(var(--muted-foreground))]">LOGIN TO CONTINUE</p>
+        </CardHeader>
+        
         <CardContent>
-          <h1 className="text-xl font-bold text-center mb-6">LOGIN</h1>
-          
           {error && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 mb-4 text-sm">
-              {error}
+            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-4 text-[10px] text-white leading-loose">
+              ⚠️ {error}
             </div>
           )}
           
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-bold mb-2">EMAIL</label>
+              <label className="block text-[10px] font-bold mb-2">EMAIL</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2 border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))]"
+                className="w-full"
+                placeholder="pixel@artist.com"
                 required
               />
             </div>
             
             <div>
-              <label className="block text-sm font-bold mb-2">PASSWORD</label>
+              <label className="block text-[10px] font-bold mb-2">PASSWORD</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2 border-4 border-[rgb(var(--border))] bg-[rgb(var(--card))]"
+                className="w-full"
+                placeholder="••••••••"
                 required
               />
             </div>
             
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading ? "LOADING..." : "LOGIN"}
+            <Button type="submit" disabled={loading} className="w-full" isLoading={loading}>
+              {loading ? "LOADING..." : "🚀 LOGIN"}
             </Button>
           </form>
-          
-          <p className="text-center mt-4 text-sm">
-            No account?{" "}
-            <Link href="/register" className="text-[rgb(var(--primary))] underline">
-              SIGN UP
+        </CardContent>
+        
+        <CardFooter className="text-center text-[10px]">
+          <p className="w-full">
+            NO ACCOUNT?{" "}
+            <Link href="/register" className="text-[rgb(var(--primary))] underline hover:text-[rgb(var(--secondary))]">
+              CREATE ONE
             </Link>
           </p>
-        </CardContent>
+        </CardFooter>
       </Card>
     </div>
   )
