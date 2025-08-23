@@ -41,7 +41,6 @@ export default function RegisterPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
       
-      // Auto login after register
       const loginRes = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -59,24 +58,26 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] scanlines crt-flicker py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] py-16 px-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="text-4xl mb-2 animate-float">🎨</div>
-          <CardTitle className="text-center text-glow">CREATE ACCOUNT</CardTitle>
-          <p className="text-[10px] text-[rgb(var(--muted-foreground))]">JOIN PIXEL ARTISTS</p>
+        <CardHeader>
+          <div className="text-center">
+            <div className="text-5xl mb-4 animate-float">🎨</div>
+            <CardTitle>CREATE ACCOUNT</CardTitle>
+            <p className="text-[9px] text-[rgb(var(--muted-foreground))] mt-2">JOIN PIXEL ARTISTS</p>
+          </div>
         </CardHeader>
         
         <CardContent>
           {error && (
-            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-4 text-[10px] text-white leading-loose">
+            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-6 text-[9px] text-white leading-loose">
               ⚠️ {error}
             </div>
           )}
           
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-[10px] font-bold mb-2">EMAIL</label>
+              <label className="block text-[9px] font-bold mb-2">EMAIL</label>
               <input
                 type="email"
                 value={email}
@@ -88,7 +89,7 @@ export default function RegisterPage() {
             </div>
             
             <div>
-              <label className="block text-[10px] font-bold mb-2">PASSWORD</label>
+              <label className="block text-[9px] font-bold mb-2">PASSWORD</label>
               <input
                 type="password"
                 value={password}
@@ -98,11 +99,11 @@ export default function RegisterPage() {
                 required
                 minLength={6}
               />
-              <p className="text-[8px] text-[rgb(var(--muted-foreground))] mt-1">MIN 6 CHARACTERS</p>
+              <p className="text-[8px] text-[rgb(var(--muted-foreground))] mt-2">MIN 6 CHARACTERS</p>
             </div>
             
             <div>
-              <label className="block text-[10px] font-bold mb-2">CONFIRM PASSWORD</label>
+              <label className="block text-[9px] font-bold mb-2">CONFIRM PASSWORD</label>
               <input
                 type="password"
                 value={confirmPassword}
@@ -119,8 +120,8 @@ export default function RegisterPage() {
           </form>
         </CardContent>
         
-        <CardFooter className="text-center text-[10px]">
-          <p className="w-full">
+        <CardFooter>
+          <p className="text-[9px] w-full text-center">
             ALREADY HAVE ACCOUNT?{" "}
             <Link href="/login" className="text-[rgb(var(--primary))] underline hover:text-[rgb(var(--secondary))]">
               LOGIN

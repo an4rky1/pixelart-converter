@@ -49,10 +49,10 @@ export default function GalleryPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] scanlines crt-flicker">
+      <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))]">
         <div className="text-center">
           <div className="text-4xl mb-4 pixel-spinner">⏳</div>
-          <p className="text-[rgb(var(--muted-foreground))] text-[10px]">LOADING GALLERY...</p>
+          <p className="text-[rgb(var(--muted-foreground))] text-[9px]">LOADING GALLERY...</p>
         </div>
       </div>
     )
@@ -60,7 +60,7 @@ export default function GalleryPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] scanlines crt-flicker">
+      <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))]">
         <Card className="w-full max-w-md">
           <CardContent className="text-center py-8">
             <div className="text-4xl mb-4">⚠️</div>
@@ -75,10 +75,10 @@ export default function GalleryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--background))] scanlines crt-flicker py-12">
+    <div className="min-h-screen bg-[rgb(var(--background))] py-12">
       {/* Header */}
       <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] mb-12">
-        <div className="container-pixel py-4">
+        <div className="container-pixel py-5">
           <div className="flex justify-between items-center">
             <Link href="/" className="flex items-center gap-3">
               <span className="text-2xl">🎨</span>
@@ -97,10 +97,11 @@ export default function GalleryPage() {
       </header>
 
       <div className="container-pixel">
+        {/* Title */}
         <div className="text-center mb-12">
           <div className="text-5xl mb-4 animate-float">🖼️</div>
-          <h1 className="text-2xl font-bold text-glow mb-2">MY GALLERY</h1>
-          <p className="text-[rgb(var(--muted-foreground))] text-[10px]">
+          <h1 className="text-xl font-bold text-glow mb-2">MY GALLERY</h1>
+          <p className="text-[rgb(var(--muted-foreground))] text-[9px]">
             {images.length} {images.length === 1 ? 'IMAGE' : 'IMAGES'} CONVERTED
           </p>
         </div>
@@ -109,7 +110,7 @@ export default function GalleryPage() {
           <Card className="max-w-md mx-auto">
             <CardContent className="text-center py-12">
               <div className="text-6xl mb-4">📭</div>
-              <p className="text-[rgb(var(--muted-foreground))] mb-6 text-[10px] leading-loose">
+              <p className="text-[rgb(var(--muted-foreground))] mb-6 leading-loose">
                 NO IMAGES YET
                 <br />
                 CONVERT YOUR FIRST IMAGE!
@@ -131,11 +132,11 @@ export default function GalleryPage() {
                   />
                 </div>
                 <CardContent className="p-3">
-                  <div className="text-[8px] text-[rgb(var(--muted-foreground))] mb-2">
+                  <div className="text-[8px] text-[rgb(var(--muted-foreground))] mb-3">
                     {img.pixelSize}px • {new Date(img.createdAt).toLocaleDateString()}
                   </div>
-                  <div className="flex gap-2">
-                    <a href={img.pixelatedUrl || img.originalUrl} download>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a href={img.pixelatedUrl || img.originalUrl} download className="w-full">
                       <Button variant="primary" size="sm" className="w-full text-[8px]">
                         💾 SAVE
                       </Button>
@@ -158,7 +159,7 @@ export default function GalleryPage() {
 
       {/* Footer */}
       <footer className="border-t-4 border-[rgb(var(--border))] py-8 mt-24">
-        <div className="container-pixel text-center text-[10px] text-[rgb(var(--muted-foreground))]">
+        <div className="container-pixel text-center text-[9px] text-[rgb(var(--muted-foreground))]">
           <p>© 2025 PIXEL CONVERTER • MADE WITH ❤️ FOR RETRO GAMERS</p>
         </div>
       </footer>

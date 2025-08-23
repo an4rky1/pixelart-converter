@@ -37,24 +37,26 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] scanlines crt-flicker py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] py-16 px-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="text-4xl mb-2 animate-float">🎮</div>
-          <CardTitle className="text-center text-glow">WELCOME BACK</CardTitle>
-          <p className="text-[10px] text-[rgb(var(--muted-foreground))]">LOGIN TO CONTINUE</p>
+        <CardHeader>
+          <div className="text-center">
+            <div className="text-5xl mb-4 animate-float">🎮</div>
+            <CardTitle>WELCOME BACK</CardTitle>
+            <p className="text-[9px] text-[rgb(var(--muted-foreground))] mt-2">LOGIN TO CONTINUE</p>
+          </div>
         </CardHeader>
         
         <CardContent>
           {error && (
-            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-4 text-[10px] text-white leading-loose">
+            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-6 text-[9px] text-white leading-loose">
               ⚠️ {error}
             </div>
           )}
           
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-[10px] font-bold mb-2">EMAIL</label>
+              <label className="block text-[9px] font-bold mb-2">EMAIL</label>
               <input
                 type="email"
                 value={email}
@@ -66,7 +68,7 @@ export default function LoginPage() {
             </div>
             
             <div>
-              <label className="block text-[10px] font-bold mb-2">PASSWORD</label>
+              <label className="block text-[9px] font-bold mb-2">PASSWORD</label>
               <input
                 type="password"
                 value={password}
@@ -83,8 +85,8 @@ export default function LoginPage() {
           </form>
         </CardContent>
         
-        <CardFooter className="text-center text-[10px]">
-          <p className="w-full">
+        <CardFooter>
+          <p className="text-[9px] w-full text-center">
             NO ACCOUNT?{" "}
             <Link href="/register" className="text-[rgb(var(--primary))] underline hover:text-[rgb(var(--secondary))]">
               CREATE ONE

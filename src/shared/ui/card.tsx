@@ -5,7 +5,7 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("pixel-card bg-[rgb(var(--card))] hover:scale-[1.02] transition-transform duration-300", className)}
+      className={cn("pixel-card", className)}
       {...props}
     />
   )
@@ -14,14 +14,22 @@ Card.displayName = "Card"
 
 export const CardHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("mb-4 border-b-2 border-[rgb(var(--border))] pb-4", className)} {...props} />
+    <div 
+      ref={ref} 
+      className={cn("mb-6 border-b-2 border-[rgb(var(--border))] pb-6 text-center", className)} 
+      {...props} 
+    />
   )
 )
 CardHeader.displayName = "CardHeader"
 
 export const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn("font-bold text-[rgb(var(--foreground))]", className)} {...props} />
+    <h3 
+      ref={ref} 
+      className={cn("font-bold text-[rgb(var(--foreground))] text-center", className)} 
+      {...props} 
+    />
   )
 )
 CardTitle.displayName = "CardTitle"
@@ -35,7 +43,11 @@ CardContent.displayName = "CardContent"
 
 export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("mt-4 border-t-2 border-[rgb(var(--border))] pt-4", className)} {...props} />
+    <div 
+      ref={ref} 
+      className={cn("mt-6 border-t-2 border-[rgb(var(--border))] pt-6 text-center", className)} 
+      {...props} 
+    />
   )
 )
 CardFooter.displayName = "CardFooter"

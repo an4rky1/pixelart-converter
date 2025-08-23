@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/shared/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/shared/ui/card"
 
@@ -54,35 +55,37 @@ export default function ConvertPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--background))] scanlines crt-flicker py-12">
+    <div className="min-h-screen bg-[rgb(var(--background))] py-16">
       {/* Header */}
       <header className="border-b-4 border-[rgb(var(--border))] bg-[rgb(var(--card))] mb-12">
-        <div className="container-pixel py-4">
+        <div className="container-pixel py-6">
           <div className="flex justify-between items-center">
-            <a href="/" className="flex items-center gap-3">
-              <span className="text-2xl">🎨</span>
+            <Link href="/" className="flex items-center gap-3">
+              <span className="text-3xl">🎨</span>
               <span className="font-bold text-[rgb(var(--primary))]">PIXEL CONVERTER</span>
-            </a>
+            </Link>
             <nav className="flex gap-3">
-              <a href="/gallery">
+              <Link href="/gallery">
                 <Button variant="outline" size="sm">🖼️ GALLERY</Button>
-              </a>
-              <a href="/">
+              </Link>
+              <Link href="/">
                 <Button variant="ghost" size="sm">🏠 HOME</Button>
-              </a>
+              </Link>
             </nav>
           </div>
         </div>
       </header>
 
       <div className="container-pixel">
-        <div className="text-center mb-12">
-          <div className="text-5xl mb-4 animate-float">✨</div>
-          <h1 className="text-2xl font-bold text-glow mb-2">CONVERT TO PIXEL ART</h1>
-          <p className="text-[rgb(var(--muted-foreground))] text-[10px]">TRANSFORM YOUR IMAGES INSTANTLY</p>
+        {/* Title */}
+        <div className="text-center mb-16">
+          <div className="text-6xl mb-6 animate-float">✨</div>
+          <h1 className="text-2xl font-bold text-glow mb-3">CONVERT TO PIXEL ART</h1>
+          <p className="text-[rgb(var(--muted-foreground))] text-[9px]">TRANSFORM YOUR IMAGES INSTANTLY</p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
+        {/* Main content - Symmetric 2-column */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
           {/* Upload Section */}
           <Card>
             <CardHeader>
@@ -93,17 +96,17 @@ export default function ConvertPage() {
                 type="file"
                 accept="image/*"
                 onChange={handleFileSelect}
-                className="mb-4 text-[10px]"
+                className="mb-6"
               />
-              {preview && (
-                <div className="pixel-border-sm overflow-hidden">
+              {preview ? (
+                <div className="pixel-border-lg overflow-hidden">
                   <img src={preview} alt="Preview" className="w-full" />
                 </div>
-              )}
-              {!preview && (
-                <div className="text-center py-12 text-[rgb(var(--muted-foreground))] text-[10px]">
-                  <div className="text-4xl mb-2">📷</div>
+              ) : (
+                <div className="text-center py-20 text-[rgb(var(--muted-foreground))] text-[9px]">
+                  <div className="text-5xl mb-4">📷</div>
                   <p>NO IMAGE SELECTED</p>
+                  <p className="mt-2">CHOOSE A FILE TO BEGIN</p>
                 </div>
               )}
             </CardContent>
@@ -115,8 +118,8 @@ export default function ConvertPage() {
               <CardTitle>⚙️ 2. SETTINGS</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="mb-6">
-                <label className="block mb-3 font-bold text-[10px]">PIXEL SIZE: {pixelSize}px</label>
+              <div className="mb-8">
+                <label className="block mb-4 font-bold text-[9px]">PIXEL SIZE: {pixelSize}px</label>
                 <input
                   type="range"
                   min="4"
@@ -124,19 +127,21 @@ export default function ConvertPage() {
                   step="2"
                   value={pixelSize}
                   onChange={(e) => setPixelSize(parseInt(e.target.value))}
-                  className="mb-2"
+                  className="mb-3"
                 />
                 <div className="flex justify-between text-[8px] text-[rgb(var(--muted-foreground))]">
-                  <span>4px (FINE)</span>
-                  <span>32px (BLOCKY)</span>
+                  <span>4px FINE</span>
+                  <span>32px BLOCKY</span>
                 </div>
               </div>
               
-              <div className="mb-4 p-4 bg-[rgb(var(--muted))] pixel-border-sm">
-                <p className="text-[10px] text-[rgb(var(--muted-foreground))] leading-loose">
-                  💡 TIP: Smaller pixel sizes preserve more detail.
+              <div className="mb-8 p-6 bg-[rgb(var(--muted))] pixel-border-sm">
+                <p className="text-[9px] text-[rgb(var(--muted-foreground))] leading-loose">
+                  💡 TIP: Smaller pixel sizes preserve
                   <br />
-                  Larger sizes create more retro look.
+                  more detail. Larger sizes create
+                  <br />
+                  more retro look.
                 </p>
               </div>
               
@@ -156,17 +161,24 @@ export default function ConvertPage() {
         {result && (
           <Card className="max-w-2xl mx-auto">
             <CardHeader>
-              <CardTitle>✨ RESULT</CardTitle>
+              <CardTitle>✨ YOUR PIXEL ART</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="pixel-border-lg overflow-hidden mb-4">
+              <div className="pixel-border-lg overflow-hidden mb-8">
                 <img src={result} alt="Pixel art result" className="w-full" />
               </div>
-              <div className="flex gap-4">
-                <Button onClick={handleDownload} variant="secondary" className="flex-1">
+              <div className="grid grid-cols-2 gap-4">
+                <Button onClick={handleDownload} variant="secondary">
                   💾 DOWNLOAD
                 </Button>
-                <Button onClick={() => { setResult(null); setSelectedFile(null); setPreview(null); }} variant="outline" className="flex-1">
+                <Button 
+                  onClick={() => { 
+                    setResult(null)
+                    setSelectedFile(null) 
+                    setPreview(null) 
+                  }} 
+                  variant="outline"
+                >
                   🔄 CONVERT ANOTHER
                 </Button>
               </div>
@@ -176,8 +188,8 @@ export default function ConvertPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t-4 border-[rgb(var(--border))] py-8 mt-24">
-        <div className="container-pixel text-center text-[10px] text-[rgb(var(--muted-foreground))]">
+      <footer className="border-t-4 border-[rgb(var(--border))] py-12 mt-32">
+        <div className="container-pixel text-center text-[9px] text-[rgb(var(--muted-foreground))]">
           <p>© 2025 PIXEL CONVERTER • MADE WITH ❤️ FOR RETRO GAMERS</p>
         </div>
       </footer>
