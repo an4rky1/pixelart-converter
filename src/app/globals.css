@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 :root {
-  /* Soft pastel palette */
   --background: 255 255 255;
   --foreground: 30 30 40;
   --primary: 139 92 246;
@@ -59,7 +58,6 @@ body {
   font-size: 11px;
   line-height: 2;
   image-rendering: pixelated;
-  -webkit-font-smoothing: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -88,22 +86,13 @@ input, textarea, select, button {
   font-size: 10px;
 }
 
-/* Main container - centered with max-width */
-.container-pixel {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* Pixel borders - symmetric */
+/* Pixel borders */
 .pixel-border {
   box-shadow: 
     -4px 0 0 0 rgb(var(--border)),
     4px 0 0 0 rgb(var(--border)),
     0 -4px 0 0 rgb(var(--border)),
     0 4px 0 0 rgb(var(--border));
-  margin: 4px;
 }
 
 .pixel-border-sm {
@@ -120,7 +109,6 @@ input, textarea, select, button {
     8px 0 0 0 rgb(var(--border)),
     0 -8px 0 0 rgb(var(--border)),
     0 8px 0 0 rgb(var(--border));
-  margin: 8px;
 }
 
 /* Pixel buttons */
@@ -129,8 +117,6 @@ input, textarea, select, button {
   cursor: pointer;
   transition: all 0.2s;
   border: none;
-  padding: 10px 20px;
-  margin: 4px;
   box-shadow: 
     -4px 0 0 0 rgb(var(--border)),
     4px 0 0 0 rgb(var(--border)),
@@ -161,7 +147,7 @@ input, textarea, select, button {
   cursor: not-allowed;
 }
 
-/* Pixel cards - centered content */
+/* Pixel cards */
 .pixel-card {
   background: rgb(var(--card));
   padding: 32px;
@@ -170,7 +156,6 @@ input, textarea, select, button {
     8px 0 0 0 rgb(var(--border)),
     0 -8px 0 0 rgb(var(--border)),
     0 8px 0 0 rgb(var(--border));
-  margin: 8px;
 }
 
 .pixel-card-sm {
@@ -180,7 +165,6 @@ input, textarea, select, button {
     4px 0 0 0 rgb(var(--border)),
     0 -4px 0 0 rgb(var(--border)),
     0 4px 0 0 rgb(var(--border));
-  margin: 4px;
 }
 
 /* Text effects */
@@ -190,6 +174,13 @@ input, textarea, select, button {
 
 .text-glow-sm {
   text-shadow: 0 0 6px rgb(var(--primary) / 0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Animations */
@@ -202,15 +193,6 @@ input, textarea, select, button {
   animation: float 4s ease-in-out infinite;
 }
 
-@keyframes soft-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-.animate-soft-pulse {
-  animation: soft-pulse 3s ease-in-out infinite;
-}
-
 @keyframes pixel-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
@@ -218,14 +200,6 @@ input, textarea, select, button {
 
 .pixel-spinner {
   animation: pixel-spin 1s steps(8) infinite;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* Custom scrollbar */
@@ -248,13 +222,11 @@ input, textarea, select, button {
   background: rgb(var(--secondary));
 }
 
-/* Selection */
 ::selection {
   background: rgb(var(--primary));
   color: rgb(var(--primary-foreground));
 }
 
-/* Focus */
 *:focus-visible {
   outline: 4px dashed rgb(var(--accent));
   outline-offset: 4px;
@@ -273,7 +245,6 @@ select {
   border: 4px solid rgb(var(--border));
   color: rgb(var(--foreground));
   transition: all 0.2s;
-  box-sizing: border-box;
 }
 
 input[type="text"]:focus,
@@ -303,7 +274,6 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* Links */
 a {
   color: rgb(var(--accent));
   text-decoration: none;
@@ -314,7 +284,6 @@ a:hover {
   color: rgb(var(--secondary));
 }
 
-/* Images */
 img {
   image-rendering: pixelated;
   max-width: 100%;

@@ -11,8 +11,10 @@ export const users = pgTable("users", {
 
 export const images = pgTable("images", {
   id: serial("id").primaryKey(),
-  originalUrl: text("original_url").notNull(),
+  originalUrl: text("original_url"),
+  originalData: text("original_data"),
   pixelatedUrl: text("pixelated_url"),
+  pixelatedData: text("pixelated_data"),
   userId: integer("user_id").references(() => users.id),
   pixelSize: integer("pixel_size").default(8),
   isPublic: boolean("is_public").default(true),

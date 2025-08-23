@@ -1,22 +1,22 @@
-# 🎨 Pixel Art Converter
+# Pixel Art Converter
 
-Convert your images to retro pixel art instantly!
+Convert images to pixel art.
 
-## ✨ Features
+## Features
 
-- 🚀 Fast image conversion
-- 🎨 Customizable pixel size
-- 💾 Save and share creations
-- 👤 User accounts with gallery
+- Image to pixel art conversion
+- Customizable pixel size
+- Download results
+- User accounts with gallery
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend:** Next.js 14, React, Tailwind CSS
-- **Backend:** Next.js API Routes
-- **Database:** PostgreSQL with Drizzle ORM
-- **Auth:** JWT with HTTP-only cookies
+- Next.js 14, React, Tailwind CSS
+- Next.js API Routes
+- PostgreSQL with Drizzle ORM
+- JWT authentication
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -34,7 +34,6 @@ Convert your images to retro pixel art instantly!
 3. Setup environment:
    ```bash
    cp .env.example .env
-   # Edit .env with your values
    ```
 
 4. Start PostgreSQL:
@@ -54,7 +53,7 @@ Convert your images to retro pixel art instantly!
 
 7. Open http://localhost:3000
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -63,16 +62,16 @@ src/
 ├── lib/              # Utilities
 ├── features/         # Feature modules
 ├── shared/           # Shared components
-└── entities/         # Domain entities
+└── widgets/          # Header, Footer
 ```
 
-## 🎮 Usage
+## Usage
 
-1. Visit `/convert` to upload an image
+1. Go to `/convert` to upload an image
 2. Adjust pixel size slider
 3. Click "Convert to Pixel Art"
-4. Download your creation!
+4. Download your creation
 
-## 📝 License
+## License
 
 MIT

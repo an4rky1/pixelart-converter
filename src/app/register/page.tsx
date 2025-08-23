@@ -1,83 +1,45 @@
 "use client"
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { Header } from "@/widgets/header"
+import { Footer } from "@/widgets/footer"
 import { Button } from "@/shared/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/shared/ui/card"
+import { useRegister } from "@/features/auth"
 
 export default function RegisterPage() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState(false)
-  const router = useRouter()
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError("")
-    
-    if (password !== confirmPassword) {
-      setError("Passwords do not match")
-      setLoading(false)
-      return
-    }
-    
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters")
-      setLoading(false)
-      return
-    }
-    
-    try {
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      })
-      
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error)
-      
-      const loginRes = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      })
-      
-      if (loginRes.ok) {
-        router.push("/convert")
-      }
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const {
+    email,
+    setEmail,
+    password,
+    setPassword,
+    confirmPassword,
+    setConfirmPassword,
+    error,
+    loading,
+    handleSubmit,
+  } = useRegister()
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[rgb(var(--background))] py-16 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <div className="text-center">
+    <div className="min-h-screen bg-[rgb(var(--background))] flex flex-col">
+      <Header />
+
+      <main className="flex-1 flex items-center justify-center px-8 py-16">
+        <div className="pixel-card w-full max-w-md">
+          <div className="text-center mb-8">
             <div className="text-5xl mb-4 animate-float">🎨</div>
-            <CardTitle>CREATE ACCOUNT</CardTitle>
-            <p className="text-[9px] text-[rgb(var(--muted-foreground))] mt-2">JOIN PIXEL ARTISTS</p>
+            <h1 className="text-2xl font-bold text-glow mb-2">Create Account</h1>
+            <p className="text-[rgb(var(--muted-foreground))] text-base">Sign Up to Get Started</p>
           </div>
-        </CardHeader>
-        
-        <CardContent>
+
           {error && (
-            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-6 text-[9px] text-white leading-loose">
+            <div className="bg-[rgb(var(--error))] pixel-border-sm px-4 py-3 mb-6 text-base text-white leading-loose">
               ⚠️ {error}
             </div>
           )}
-          
+
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-[9px] font-bold mb-2">EMAIL</label>
+              <label className="block text-base font-bold mb-2">Email</label>
               <input
                 type="email"
                 value={email}
@@ -87,9 +49,9 @@ export default function RegisterPage() {
                 required
               />
             </div>
-            
+
             <div>
-              <label className="block text-[9px] font-bold mb-2">PASSWORD</label>
+              <label className="block text-base font-bold mb-2">Password</label>
               <input
                 type="password"
                 value={password}
@@ -99,11 +61,11 @@ export default function RegisterPage() {
                 required
                 minLength={6}
               />
-              <p className="text-[8px] text-[rgb(var(--muted-foreground))] mt-2">MIN 6 CHARACTERS</p>
+              <p className="text-[9px] text-[rgb(var(--muted-foreground))] mt-2">Min 6 characters</p>
             </div>
-            
+
             <div>
-              <label className="block text-[9px] font-bold mb-2">CONFIRM PASSWORD</label>
+              <label className="block text-base font-bold mb-2">Confirm Password</label>
               <input
                 type="password"
                 value={confirmPassword}
@@ -113,22 +75,15 @@ export default function RegisterPage() {
                 required
               />
             </div>
-            
+
             <Button type="submit" disabled={loading} className="w-full" isLoading={loading}>
-              {loading ? "CREATING..." : "✨ CREATE ACCOUNT"}
+              {loading ? "..." : "✨ Create Account"}
             </Button>
           </form>
-        </CardContent>
-        
-        <CardFooter>
-          <p className="text-[9px] w-full text-center">
-            ALREADY HAVE ACCOUNT?{" "}
-            <Link href="/login" className="text-[rgb(var(--primary))] underline hover:text-[rgb(var(--secondary))]">
-              LOGIN
-            </Link>
-          </p>
-        </CardFooter>
-      </Card>
+        </div>
+      </main>
+
+      <Footer />
     </div>
   )
 }

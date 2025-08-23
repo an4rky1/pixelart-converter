@@ -3,6 +3,7 @@ import { db } from "@/db"
 import { users } from "@/db/schema"
 import { getSession } from "@/lib/auth"
 import { eq } from "drizzle-orm"
+import { logError } from "@/lib/logger"
 
 export async function GET() {
   try {
@@ -23,7 +24,7 @@ export async function GET() {
     const { password, ...userData } = user[0]
     return NextResponse.json({ user: userData })
   } catch (error) {
-    console.error("Profile error:", error)
+    logError("Profile error", error)
     return NextResponse.json({ error: "Failed to fetch profile" }, { status: 500 })
   }
 }
